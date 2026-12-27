@@ -1,0 +1,46 @@
+name: sync weights
+
+# Reads X's repository once a day and opens a pull request when a weight moved.
+# Needs Settings > Actions > General > "Allow GitHub Actions to create and
+# approve pull requests".
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync:weights
+      # A pull request opened by this token does not start the ci workflow, so
+      # the tests run here and their result goes in the description.
+      - id: test
+        run: npm test
+        continue-on-error: true
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TESTS: ${{ steps.test.outcome }}
+        run: |
+          if git diff --quiet -- src/engine/weights.json; then
+            echo "Weights unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C sync-weights
+          git commit -m "Update weights from xai-org/x-algorithm" -- src/engine/weights.json
+          git push --force origin sync-weights
+          commit=$(node -p "require('./src/engine/weights.json').source.commit")
+          body="X's repository changed at https://github.com/xai-org/x-algorithm/commit/$commit. Tests: $TESTS."
+          gh pr create --head sync-weights --title "Update weights" --body "$body" || gh pr edit sync-weights --body "$body"

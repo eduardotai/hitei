@@ -1,0 +1,144 @@
+{
+  "source": {
+    "file": "vm-ranker/params.rs",
+    "commit": "303c941",
+    "date": "2026-12-24",
+    "firstPublished": "2026-08-13"
+  },
+  "weights": {
+    "favorite": 0.708,
+    "reply": 5,
+    "retweet": 1,
+    "quote": 7,
+    "share": 2.118,
+    "shareViaDm": 5,
+    "shareViaCopyLink": 20,
+    "click": 0.274,
+    "photoExpand": 0.05,
+    "openLink": 0.2,
+    "videoContinuation": 0.005,
+    "dwell": 0.05,
+    "dwellTime": 0.0075,
+    "clickDwellTime": 0.385,
+    "followAuthor": 4,
+    "notInterested": -61.8,
+    "muteAuthor": -58.8,
+    "blockAuthor": -31.2,
+    "report": -234,
+    "notDwelled": -0.02
+  },
+  "params": {
+    "outOfNetworkFactor": 0.75,
+    "mutualReplyBoost": 15,
+    "postVideo": 25,
+    "excludeBaitHeads": true,
+    "negativityDemotion": false
+  },
+  "history": [
+    {
+      "date": "2026-08-25",
+      "commit": "0d3cdd8",
+      "key": "dwell",
+      "from": 0,
+      "to": 0.05
+    },
+    {
+      "date": "2026-09-29",
+      "commit": "a707cc2",
+      "key": "click",
+      "from": 0.4,
+      "to": 0.3
+    },
+    {
+      "date": "2026-09-29",
+      "commit": "a707cc2",
+      "key": "clickDwellTime",
+      "from": 0,
+      "to": 0.4
+    },
+    {
+      "date": "2026-09-29",
+      "commit": "a707cc2",
+      "key": "notInterested",
+      "from": -43.2,
+      "to": -47.52
+    },
+    {
+      "date": "2026-12-04",
+      "commit": "e7afa63",
+      "key": "excludeBaitHeads",
+      "from": false,
+      "to": true
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "favorite",
+      "from": 0.5,
+      "to": 0.708
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "click",
+      "from": 0.3,
+      "to": 0.274
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "share",
+      "from": 2,
+      "to": 2.118
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "dwellTime",
+      "from": 0.004,
+      "to": 0.0075
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "clickDwellTime",
+      "from": 0.4,
+      "to": 0.385
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "videoContinuation",
+      "from": 0,
+      "to": 0.005
+    },
+    {
+      "date": "2026-12-05",
+      "commit": "e19d150",
+      "key": "notInterested",
+      "from": -47.52,
+      "to": -55.72
+    },
+    {
+      "date": "2026-12-15",
+      "commit": "613091d",
+      "key": "quote",
+      "from": 5,
+      "to": 7
+    },
+    {
+      "date": "2026-12-15",
+      "commit": "613091d",
+      "key": "postVideo",
+      "from": 0,
+      "to": 25
+    },
+    {
+      "date": "2026-12-15",
+      "commit": "613091d",
+      "key": "notInterested",
+      "from": -55.72,
+      "to": -61.8
+    }
+  ]
+}

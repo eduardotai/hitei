@@ -1,0 +1,1581 @@
+:root {
+  color-scheme: light;
+  --red: #d8290b;
+  --red-lit: #f4654a;
+  --red-deep: #a51d05;
+  --red-dark: #7c1402;
+  --ink: #131010;
+  --paper: #fff;
+  --rule: #d9d5d3;
+  --muted: #5c5452;
+  --gutter: max(5vw, 16px);
+  --sans: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  font: 17px/1.5 var(--sans);
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  font-stretch: 104%;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(32px, 4.4vw, 56px);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.07em;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Hero: the whole first screen is the scale. */
+
+.hero {
+  /* The dial takes what the nav and the composer leave, so the grade and the
+     text box always share the first screen. */
+  --dial: clamp(700px, min(100vw - 96px, (100svh - 372px) / 0.49), 1240px);
+  position: relative;
+  background: var(--red);
+  color: #fff;
+  padding-top: 68px;
+  overflow: clip;
+}
+
+.top {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 68px;
+  padding-inline: var(--gutter);
+  font-size: 16px;
+  font-weight: 550;
+}
+
+.top a {
+  text-decoration: none;
+}
+
+.top a:hover {
+  text-decoration: underline;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: auto;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.logo svg {
+  width: 30px;
+  fill: #fff;
+}
+
+.logo .logo-needle {
+  fill: var(--ink);
+}
+
+.langs {
+  display: flex;
+}
+
+.langs button {
+  min-width: 40px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+}
+
+.langs button[aria-pressed='false'] {
+  font-weight: 450;
+}
+
+.langs button[aria-pressed='true'] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+h1 {
+  position: absolute;
+  z-index: 2;
+  top: 92px;
+  left: var(--gutter);
+  font-size: clamp(44px, 4.3vw, 66px);
+}
+
+h1.en {
+  font-size: clamp(44px, 4.1vw, 62px);
+}
+
+h1 span {
+  display: block;
+}
+
+.lead {
+  position: absolute;
+  z-index: 2;
+  top: 98px;
+  right: var(--gutter);
+  width: 252px;
+  text-align: right;
+}
+
+.lead p {
+  text-wrap: pretty;
+}
+
+.lead a {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.scale {
+  width: var(--dial);
+  margin-inline: auto;
+}
+
+.dial {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.dial path {
+  stroke-linejoin: round;
+}
+
+.dial-shadow {
+  fill: var(--red-dark);
+  stroke: var(--red-dark);
+  stroke-width: 44;
+  opacity: 0.42;
+}
+
+.dial-case {
+  fill: var(--red-deep);
+  stroke: var(--red-deep);
+  stroke-width: 44;
+}
+
+.dial-shine {
+  fill: none;
+  stroke: var(--red-lit);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.dial-face {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 10;
+}
+
+.dial-ticks {
+  stroke: var(--ink);
+}
+
+.dial text {
+  text-anchor: middle;
+  font-family: var(--sans);
+  fill: var(--ink);
+}
+
+.dial-numbers text {
+  font-size: 66px;
+  font-weight: 750;
+  font-stretch: 92%;
+}
+
+.dial .dial-numbers text:last-child {
+  font-stretch: 70%;
+}
+
+.dial-rule {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+
+.dial .dial-band text {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.dial .dial-spec {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.needle {
+  fill: var(--red);
+}
+
+.needle-shadow {
+  fill: var(--ink);
+  opacity: 0.14;
+}
+
+.plate {
+  fill: var(--ink);
+}
+
+.dial .plate-digits {
+  fill: #fff;
+  font-size: 150px;
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial .plate-band {
+  fill: #fff;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+/* Tray and composer */
+
+.tray {
+  position: relative;
+  width: min(800px, 100vw - 32px);
+  margin: calc(var(--dial) * -0.042) auto 0;
+  padding-bottom: 44px;
+  translate: 0 calc(var(--grade) * 1.3px);
+  transition: translate 700ms cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+
+/* The steel lip the paper rests on. */
+.tray::after {
+  content: '';
+  position: absolute;
+  inset: auto -36px 22px;
+  height: 22px;
+  border-radius: 4px 4px 16px 16px;
+  background: linear-gradient(#f3f1f0 0 5px, #b9b3b0 5px 13px, #857e7b 13px);
+}
+
+.composer {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 10px 10px 0 0;
+}
+
+.composer-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 4px 12px 0 22px;
+  font-size: 15px;
+}
+
+.composer-top label {
+  font-weight: 750;
+}
+
+.example {
+  color: var(--muted);
+}
+
+.composer-actions {
+  display: flex;
+  margin-left: auto;
+}
+
+.quiet {
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+}
+
+.quiet:hover {
+  text-decoration: underline;
+}
+
+/* Marks sit under a transparent textarea. Both share one grid cell, so the box
+   grows with the text without any measuring in script. */
+.paper {
+  display: grid;
+  max-height: max(176px, 30svh);
+  overflow-y: auto;
+  font-size: 21px;
+  line-height: 1.42;
+}
+
+.paper > * {
+  grid-area: 1 / 1;
+  min-height: 92px;
+  margin: 0;
+  padding: 4px 22px 10px;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.paper-marks {
+  color: transparent;
+}
+
+.paper mark {
+  color: transparent;
+  background: #ffd2c8;
+  box-shadow: 0 3px 0 var(--red);
+}
+
+.paper textarea {
+  width: 100%;
+  resize: none;
+  overflow: hidden;
+  background: none;
+  outline: none;
+}
+
+.composer:focus-within {
+  box-shadow: 0 0 0 4px var(--ink);
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+.media {
+  display: flex;
+  gap: 10px;
+  padding: 4px 22px 12px;
+  overflow-x: auto;
+}
+
+.media li {
+  position: relative;
+  flex: none;
+}
+
+.media img,
+.media video {
+  display: block;
+  height: 84px;
+  max-width: 180px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.media span {
+  position: absolute;
+  inset: auto auto 6px 6px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+}
+
+.media button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+}
+
+.media button svg {
+  width: 26px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.failed {
+  padding: 0 22px 12px;
+  color: var(--red-deep);
+  font-weight: 600;
+}
+
+.composer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 6px 22px 6px 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.attach {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font-weight: 650;
+}
+
+.attach svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.audience {
+  display: flex;
+  margin-left: auto;
+}
+
+.audience label {
+  cursor: pointer;
+}
+
+.audience input {
+  position: absolute;
+  opacity: 0;
+}
+
+.audience span {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 11px;
+  color: var(--muted);
+  font-weight: 550;
+}
+
+.audience input:checked + span {
+  color: var(--ink);
+  font-weight: 750;
+  box-shadow: inset 0 -4px 0 var(--red);
+}
+
+.audience input:focus-visible + span {
+  outline: 3px solid var(--ink);
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.count.over {
+  color: var(--red-deep);
+  font-weight: 700;
+}
+
+.best {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 10px 8px 22px;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+}
+
+.best .gain {
+  font-size: 26px;
+}
+
+.best button {
+  margin-left: auto;
+}
+
+.best button,
+.fix-list button,
+.solid {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.best button:hover,
+.fix-list button:hover,
+.solid:hover {
+  background: #ffe1da;
+}
+
+.gain {
+  font-weight: 800;
+  font-stretch: 100%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.drop-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: #fffffff0;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* Base of the scale: receipt and fixes */
+
+.base {
+  background: var(--red-deep);
+  color: #fff;
+  padding: clamp(40px, 5vw, 72px) var(--gutter) clamp(56px, 7vw, 104px);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 0;
+  height: 34px;
+  background: var(--red-deep);
+  border-top: 5px solid var(--red-lit);
+}
+
+.scale {
+  position: relative;
+  z-index: 1;
+}
+
+.base-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.versions {
+  max-width: 1240px;
+  margin: 0 auto 48px;
+}
+
+.versions h2 {
+  margin-bottom: 14px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.versions ul {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.versions li {
+  flex: 0 0 250px;
+  display: flex;
+  border-radius: 6px;
+  background: var(--red-dark);
+}
+
+.versions li > button:first-child {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 0 0 14px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.versions b {
+  flex: none;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.versions span {
+  font-size: 14px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.versions .drop {
+  width: 44px;
+  border: 0;
+  background: none;
+}
+
+.versions .drop svg {
+  width: 12px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.receipt {
+  position: relative;
+  margin-top: 14px;
+  padding: 34px 24px 46px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.5 var(--mono);
+  font-stretch: 78%;
+  /* Torn edge */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%;
+}
+
+/* The slot the paper comes out of. */
+.base-columns > .receipt {
+  filter: none;
+}
+
+.base-columns {
+  position: relative;
+}
+
+.base-columns::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 4px;
+  left: -14px;
+  width: min(468px, 100% + 28px);
+  height: 16px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+
+.receipt header {
+  display: grid;
+  justify-items: center;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.receipt strong {
+  font: 800 30px/1.1 var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.receipt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt th {
+  padding: 8px 0;
+  border-block: 1px dashed var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+.receipt th:first-child,
+.receipt td:first-child {
+  text-align: left;
+}
+
+.receipt td {
+  padding: 3px 0 3px 8px;
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.receipt td:first-child {
+  padding-left: 0;
+  white-space: normal;
+}
+
+.receipt tbody tr:first-child td {
+  padding-top: 10px;
+}
+
+.receipt tbody tr:last-child td {
+  padding-bottom: 10px;
+}
+
+.receipt .zeroed td {
+  text-decoration: line-through;
+  color: var(--red-deep);
+}
+
+.receipt .zeroed td:last-child {
+  text-decoration: none;
+}
+
+.receipt tfoot tr:first-child td {
+  padding-top: 10px;
+  border-top: 1px dashed var(--ink);
+}
+
+.receipt .sum td {
+  font-weight: 700;
+}
+
+.receipt .grade td {
+  padding-top: 12px;
+  font: 800 46px/1 var(--sans);
+  letter-spacing: -0.03em;
+}
+
+.receipt-hidden {
+  margin-top: 14px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.receipt > p:not(.receipt-hidden) {
+  margin-top: 16px;
+}
+
+.receipt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 12px;
+}
+
+.receipt-actions > * {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Stays in view while the longer receipt scrolls by. */
+.fixes {
+  position: sticky;
+  top: 32px;
+}
+
+.fixes header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fixes-note {
+  margin-top: 10px;
+}
+
+.reply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: center;
+  margin-top: 22px;
+  padding: 14px 16px 14px 18px;
+  border-radius: 6px;
+  background: var(--red-dark);
+}
+
+.reply span {
+  grid-column: 1;
+}
+
+.reply code {
+  grid-column: 1;
+  font: 500 14px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.reply button {
+  grid-area: 1 / 2 / 3;
+  height: 44px;
+  padding: 0 16px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: none;
+  font-weight: 700;
+}
+
+.fix-list {
+  margin-top: 22px;
+}
+
+.fix-list li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 6px 20px;
+  align-items: start;
+  padding: 20px 0;
+  border-top: 1px solid #ffffff59;
+}
+
+.fix-list .gain {
+  font-size: 42px;
+}
+
+.fix-list h3 {
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.fix-list p {
+  margin-top: 5px;
+  max-width: 56ch;
+}
+
+.fix-list blockquote {
+  margin: 8px 0 2px;
+  padding: 8px 12px;
+  width: fit-content;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.basis {
+  display: inline-block;
+  padding: 0 7px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: nowrap;
+}
+
+.basis.code {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.read {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px 40px;
+  padding-top: 26px;
+  border-top: 1px solid #ffffff59;
+}
+
+.read dt {
+  margin-bottom: 6px;
+  font-weight: 750;
+}
+
+.read dd {
+  padding: 3px 0;
+}
+
+/* Weights, to scale. Both sections share --unit, so every iron on the page
+   can be compared with every other. */
+
+.weights {
+  --unit: clamp(33px, 2.85vw, 41px);
+  background: #fff;
+  padding: clamp(56px, 8vw, 120px) var(--gutter) 0;
+}
+
+.weights header {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.weights header p {
+  margin-top: 16px;
+  max-width: 58ch;
+}
+
+.shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  max-width: 1240px;
+  margin: clamp(32px, 5vw, 64px) auto 0;
+}
+
+.shelf li {
+  display: grid;
+  grid-template-rows: auto 104px;
+  justify-items: center;
+  flex: none;
+  width: max(clamp(72px, 5.9vw, 84px), var(--unit) * var(--side));
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.iron {
+  position: relative;
+  width: calc(var(--unit) * var(--side));
+}
+
+.iron svg {
+  display: block;
+  width: 100%;
+}
+
+.iron-body {
+  fill: var(--ink);
+}
+
+.iron-shine {
+  fill: none;
+  stroke: #6b6260;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.iron b {
+  position: absolute;
+  inset: 34% 0 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: calc(var(--unit) * var(--side) * min(0.46, 1.32 / var(--chars)));
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Too small to stamp: the number goes on top. */
+.tiny .iron b {
+  inset: auto auto calc(100% + 6px) 50%;
+  translate: -50%;
+  color: inherit;
+  font-size: 19px;
+}
+
+.tiny .iron-shine {
+  display: none;
+}
+
+.iron-name {
+  margin-inline: -3px;
+  padding-top: 14px;
+  font-weight: 700;
+}
+
+.iron-name small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--muted);
+}
+
+.down {
+  position: relative;
+  display: grid;
+  background: var(--ink);
+  color: #fff;
+  padding-top: clamp(56px, 6vw, 88px);
+  overflow: clip;
+}
+
+.down header,
+.down .shelf {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.down header {
+  z-index: 1;
+  align-self: start;
+}
+
+.down h2 {
+  max-width: 14ch;
+}
+
+.down header p {
+  max-width: 54ch;
+}
+
+.down .shelf {
+  align-self: end;
+  justify-content: flex-start;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: 0;
+}
+
+.down .shelf li {
+  grid-template-rows: auto 74px;
+  font-size: 16px;
+}
+
+.down .iron-body {
+  fill: var(--red);
+}
+
+.down .iron-shine {
+  stroke: var(--red-lit);
+}
+
+/* The report weight runs off the page. Its number and name stay on the part
+   that is always visible. */
+@media (min-width: 861px) {
+  .down li:last-child {
+    justify-items: start;
+  }
+
+  .down li:last-child b {
+    place-items: center start;
+    padding-left: 10%;
+    font-size: calc(var(--unit) * var(--side) * 0.2);
+  }
+
+  .down li:last-child .iron-name {
+    margin: 0;
+    padding-left: 10%;
+  }
+}
+
+/* Traps */
+
+.traps {
+  background: var(--red);
+  color: #fff;
+  padding: clamp(56px, 8vw, 120px) var(--gutter);
+}
+
+.traps > * {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.traps > p {
+  margin-top: 16px;
+}
+
+.traps li {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr) auto;
+  gap: 12px 40px;
+  align-items: center;
+  padding: 30px 0;
+  border-top: 1px solid #ffffff73;
+}
+
+.traps ul {
+  margin-top: 44px;
+}
+
+.traps s {
+  font-size: clamp(27px, 3.2vw, 44px);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-decoration-color: var(--ink);
+  text-decoration-thickness: 0.075em;
+  text-wrap: balance;
+}
+
+.traps button {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  font-weight: 700;
+}
+
+.traps button:hover {
+  background: #000;
+}
+
+/* History */
+
+.history,
+.facts {
+  background: #fff;
+  padding: clamp(56px, 8vw, 120px) var(--gutter);
+}
+
+.history {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px clamp(32px, 6vw, 96px);
+  padding-inline: max(var(--gutter), (100vw - 1240px) / 2);
+}
+
+.history header p {
+  margin-top: 18px;
+  max-width: 44ch;
+}
+
+.history > ol > li {
+  display: grid;
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 2px solid var(--ink);
+}
+
+.history time {
+  font-size: 21px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.history li li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px 84px;
+  gap: 12px;
+  align-items: baseline;
+  padding: 3px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.history li li > :not(:first-child) {
+  text-align: right;
+}
+
+.history s {
+  color: var(--muted);
+}
+
+.history b {
+  font-size: 21px;
+  font-weight: 750;
+}
+
+/* Facts */
+
+.facts {
+  padding-top: 0;
+}
+
+.facts > * {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.facts > h2 {
+  padding-top: clamp(40px, 5vw, 72px);
+  border-top: 2px solid var(--ink);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px clamp(28px, 4vw, 64px);
+  margin-top: 44px;
+}
+
+.facts h3 {
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.facts li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts > p {
+  margin-top: 40px;
+}
+
+.facts > p {
+  font-size: 20px;
+  text-wrap: pretty;
+}
+
+/* Footer */
+
+footer {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px clamp(32px, 6vw, 96px);
+  background: var(--red);
+  color: #fff;
+  padding: clamp(56px, 8vw, 112px) max(var(--gutter), (100vw - 1240px) / 2);
+}
+
+footer h2 {
+  font-size: clamp(40px, 6.4vw, 88px);
+}
+
+footer p + p {
+  margin-top: 12px;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0;
+}
+
+.solid.ghost {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.solid.ghost:hover {
+  background: var(--red-deep);
+}
+
+footer small {
+  font-size: 14px;
+}
+
+/* No room beside the dial: title first, then the scale. */
+@media (max-width: 1160px) {
+  .hero {
+    --dial: min(100vw, 860px);
+    padding-top: 72px;
+  }
+
+  h1,
+  h1.en,
+  .lead {
+    position: static;
+    width: auto;
+    margin-inline: var(--gutter);
+    text-align: left;
+  }
+
+  h1,
+  h1.en {
+    font-size: clamp(37px, 8.6vw, 64px);
+  }
+
+  h1 span {
+    display: inline;
+  }
+
+  .lead {
+    margin-block: 10px 26px;
+    max-width: 56ch;
+  }
+
+  .lead a {
+    margin-top: 4px;
+  }
+
+  .shelf {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+
+  .shelf li {
+    width: auto;
+  }
+
+  .down .shelf {
+    display: flex;
+  }
+
+  .down .shelf li {
+    width: calc(var(--unit) * var(--side));
+  }
+}
+
+@media (max-width: 860px) {
+  .base-columns,
+  .history,
+  footer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt {
+    order: 2;
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+  }
+
+  .base-columns::before {
+    content: none;
+  }
+
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .traps li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .fixes {
+    position: static;
+  }
+
+  /* Three smaller irons fill one row; the report takes the next one whole. */
+  .weights {
+    --unit: 3.9vw;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .shelf li {
+    grid-template-rows: auto 84px;
+  }
+
+  .down {
+    display: block;
+  }
+
+  .down .shelf {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0;
+    margin-top: 40px;
+  }
+
+  .down .shelf li {
+    width: calc(var(--unit) * var(--side));
+    grid-template-rows: auto 78px;
+  }
+
+  .down .shelf li:last-child {
+    margin-inline: auto;
+    grid-template-rows: auto 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  .top {
+    gap: 14px;
+  }
+
+  .top > a:not(.logo) {
+    display: none;
+  }
+
+  /* Bigger strokes and plate, because the whole dial shrinks to a third. */
+  .dial-band,
+  .dial .dial-spec {
+    display: none;
+  }
+
+  .dial-rule {
+    display: none;
+  }
+
+  .dial-numbers text {
+    font-size: 78px;
+  }
+
+  .needle {
+    stroke: var(--red);
+    stroke-width: 7;
+  }
+
+  .dial .plate-digits {
+    font-size: 162px;
+  }
+
+  .dial .plate-band {
+    font-size: 34px;
+    font-stretch: 76%;
+    translate: 0 6px;
+  }
+
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .receipt {
+    padding-inline: 16px;
+  }
+
+  .tray {
+    width: calc(100vw - 24px);
+  }
+
+  .tray::after {
+    inset-inline: -12px;
+    border-radius: 0;
+  }
+
+  .composer-top,
+  .paper > * {
+    padding-left: 16px;
+  }
+
+  .paper {
+    font-size: 19px;
+  }
+
+  .example {
+    display: none;
+  }
+
+  .composer-bar {
+    padding-inline: 8px 16px;
+  }
+
+  .audience {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+  }
+
+  .count {
+    margin-left: auto;
+  }
+
+  .best {
+    padding-left: 16px;
+  }
+
+  .fix-list li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 10px 12px;
+  }
+
+  .fix-list .gain {
+    font-size: 32px;
+  }
+
+  .fix-list button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .history > ol > li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .history li li {
+    grid-template-columns: minmax(0, 1fr) 72px 78px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tray {
+    transition: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .receipt {
+    padding-inline: 9px;
+    font-stretch: 75%;
+  }
+
+  .receipt td {
+    padding-left: 5px;
+  }
+}
