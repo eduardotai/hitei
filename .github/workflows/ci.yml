@@ -4,6 +4,7 @@ on:
   push:
     branches: [main, master]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,20 +25,24 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run build
-        env:
-          VITE_REPO_URL: https://github.com/${{ github.repository }}
-          VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      # The site's address comes from the Pages settings, so a custom domain, or a
+      # fork, needs no change here.
       - id: pages
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/pages" --silent; then
+          if url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url); then
+            url="https://${url#*://}"
+            echo "url=${url%/}/" >> "$GITHUB_OUTPUT"
             echo "on=true" >> "$GITHUB_OUTPUT"
           else
             echo "::notice::GitHub Pages is off, so this run does not deploy."
           fi
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: npm run build
+        env:
+          VITE_REPO_URL: https://github.com/${{ github.repository }}
+          VITE_SITE_URL: ${{ steps.pages.outputs.url }}
       - if: steps.pages.outputs.on == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
