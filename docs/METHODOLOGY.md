@@ -1,6 +1,6 @@
 # Methodology
 
-XpostNote gives a post a grade from 0 to 10. Half of the math is X's and half is
+Hitei gives a post a grade from 0 to 10. Half of the math is X's and half is
 ours. This page says which half is which.
 
 ## The formula
@@ -14,7 +14,7 @@ value × 0.75   when the reader does not follow the author
 
 The weights are public. The chances are not: at X, a model called Phoenix
 predicts them for each reader from what that reader did before. A page that only
-sees your text cannot know them, so XpostNote starts from an average post and
+sees your text cannot know them, so Hitei starts from an average post and
 moves each chance up or down by what it finds in yours.
 
 The value becomes a grade by comparing it with the average post:

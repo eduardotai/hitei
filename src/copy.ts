@@ -41,7 +41,7 @@ const pt = {
   nav: { weights: 'Os pesos', method: 'O que é estimado', code: 'Código' },
   langLabel: 'Idioma',
 
-  bands: ['fraco', 'abaixo da média', 'acima da média', 'forte', 'raro'],
+  bands: ['flopou', 'abaixo da média', 'acima da média', 'forte', 'hitou'],
   hiddenBand: 'some da recomendação',
   dialNote: ['máx. 10', 'd = 0,1'],
   emptyBand: 'nada no prato',

@@ -39,7 +39,7 @@ export function Receipt({ result, text, lang, t, onDownload }: Props) {
   return (
     <section className="receipt" aria-label={r.title}>
       <header>
-        <strong>xpostnote</strong>
+        <strong>hitei</strong>
         <span>{r.title}</span>
         <a href={LINKS.weightsFile(SOURCE.commit)}>x-algorithm@{SOURCE.commit}, {day(lang, SOURCE.date)}</a>
       </header>

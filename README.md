@@ -1,10 +1,12 @@
-# XpostNote
+# Hitei
 
 [English below](#english)
 
-![O XpostNote dando nota 4,0 a um post de exemplo](docs/screenshot.png)
+![O Hitei dando nota 4,0 a um post de exemplo](docs/screenshot.png)
 
-Cole o post que você vai publicar no X, com ou sem imagem. O XpostNote dá uma nota
+*Hitei*: gíria do X brasileiro para "meu post fez sucesso". O contrário é *flopei*.
+
+Cole o post que você vai publicar no X, com ou sem imagem. O Hitei dá uma nota
 de 0 a 10 com os pesos que o próprio X publicou no GitHub, mostra a conta linha por
 linha e sugere mudanças que servem para aquele texto.
 
@@ -60,7 +62,9 @@ A nota errou um post? Abra uma issue com o texto e a nota que você esperava.
 
 ## English
 
-Paste the post you are about to publish on X, with or without an image. XpostNote
+*Hitei* is Brazilian X slang for "my post was a hit".
+
+Paste the post you are about to publish on X, with or without an image. Hitei
 grades it from 0 to 10 using the ranking weights X published on GitHub, prints the
 math line by line, and suggests changes that fit that text.
 

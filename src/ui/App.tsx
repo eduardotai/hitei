@@ -22,14 +22,14 @@ const SAMPLES = Object.values(COPY).flatMap((c) => c.samples)
 const store = {
   get<T>(key: string, fallback: T): T {
     try {
-      return (JSON.parse(localStorage.getItem(`xpostnote.${key}`) ?? 'null') as T | null) ?? fallback
+      return (JSON.parse(localStorage.getItem(`hitei.${key}`) ?? 'null') as T | null) ?? fallback
     } catch {
       return fallback
     }
   },
   set(key: string, value: unknown) {
     try {
-      localStorage.setItem(`xpostnote.${key}`, JSON.stringify(value))
+      localStorage.setItem(`hitei.${key}`, JSON.stringify(value))
     } catch {
       // Nothing to do: the draft simply won't be remembered.
     }
@@ -88,7 +88,7 @@ export function App() {
   const download = async () => {
     const blob = await drawLabel(text, result, bandName(result, t), lang)
     const url = URL.createObjectURL(blob)
-    Object.assign(document.createElement('a'), { href: url, download: 'xpostnote.png' }).click()
+    Object.assign(document.createElement('a'), { href: url, download: 'hitei.png' }).click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
@@ -96,12 +96,12 @@ export function App() {
     <>
       <div className="hero">
         <nav className="top">
-          <a className="logo" href="./" aria-label="XpostNote">
+          <a className="logo" href="./" aria-label="Hitei">
             <svg viewBox="0 0 64 64" aria-hidden="true">
               <path d="M32 55 5.5 24.5A40 40 0 0 1 58.5 24.5Z" />
               <path className="logo-needle" d="M30 50 41 17l2.5.8L34.5 51.5Z" />
             </svg>
-            xpostnote
+            hitei
           </a>
           <a href="#pesos">{t.nav.weights}</a>
           <a href="#metodo">{t.nav.method}</a>

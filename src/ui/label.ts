@@ -89,7 +89,7 @@ export async function drawLabel(text: string, result: Result, band: string, lang
   ctx.fillText(band, cx, cy + 6)
 
   font(800, 40)
-  ctx.fillText('xpostnote', cx, 578)
+  ctx.fillText('hitei', cx, 578)
   font(500, 20)
   ctx.fillText(`x-algorithm@${SOURCE.commit}, ${day(lang, SOURCE.date, true)}`, cx, 612)
 
